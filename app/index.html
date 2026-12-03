@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project Pulse</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="dashboard">
+    <header class="dashboard-header">
+      <h1>Project Pulse</h1>
+      <p>Mona's team projects at a glance: health, ownership, activity, and priority.</p>
+    </header>
+    <section id="projects" class="project-grid" aria-live="polite">
+      <p class="loading">Loading projects from project-data.json…</p>
+    </section>
+    <noscript>
+      <p class="error">Project Pulse needs JavaScript to load project-data.json and render the project cards.</p>
+    </noscript>
+  </main>
+  <script>
+    fetch('project-data.json')
+      .then(function (response) {
+        if (!response.ok) {
+          throw new Error('Could not load project-data.json: ' + response.status);
+        }
+        return response.json();
+      })
+      .then(function (data) {
+        var container = document.getElementById('projects');
+        var projects = data.projects || [];
+        if (projects.length === 0) {
+          container.innerHTML = '<p class="empty">No projects yet.</p>';
+          return;
+        }
+        container.innerHTML = projects.map(function (project) {
+          var statusClass = 'status-' + project.status.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+          return '<article class="project-card">' +
+            '<h2>' + project.name + '</h2>' +
+            '<p><span class="label">Owner:</span> ' + project.owner + '</p>' +
+            '<p><span class="label">Status:</span> <span class="status-badge ' + statusClass + '">' + project.status + '</span></p>' +
+            '<p><span class="label">Recent activity:</span> ' + project.recentActivity + '</p>' +
+            '<p><span class="label">Priority:</span> ' + project.priority + '</p>' +
+            '</article>';
+        }).join('');
+      })
+      .catch(function (error) {
+        document.getElementById('projects').innerHTML =
+          '<p class="error">Could not load project-data.json. ' + error.message + '</p>';
+      });
+  </script>
+</body>
+</html>

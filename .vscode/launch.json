@@ -1,0 +1,1 @@
+{"configurations":[{"command":"python3 -m http.server 5500","cwd":"${workspaceFolder}/app","name":"Run Project Pulse Dashboard","request":"launch","serverReadyAction":{"action":"openExternally","pattern":"Serving HTTP on .* port ([0-9]+)","uriFormat":"http://localhost:%s/index.html"},"type":"node-terminal"}],"version":"0.2.0"}
